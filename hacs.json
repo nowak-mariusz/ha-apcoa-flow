@@ -1,4 +1,5 @@
 {
   "name": "APCOA FLOW",
+  "country": ["AT", "DE", "DK", "GB", "IE", "IT", "NO", "PL", "SE"],
   "homeassistant": "2026.10.4"
 }

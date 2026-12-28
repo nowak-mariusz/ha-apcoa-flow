@@ -20,6 +20,7 @@ You'll find all three in [Examples](#examples), ready to copy.
 ## Before you start
 
 - **It only handles free parking.** I don't use paid parking, so I have no way to test it.
+- **It's only been tried in Poland.** APCOA FLOW also works in other countries, so tell me how it goes there.
 - **It's unofficial.** APCOA doesn't support it, and it may stop working if they change their app.
 
 ## Installation
