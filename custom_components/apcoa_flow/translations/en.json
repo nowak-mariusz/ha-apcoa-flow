@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "APCOA FLOW",
+        "description": "Sign in with your APCOA FLOW account. This can take over a minute.",
+        "data": {
+          "username": "Phone number or e-mail",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "Use your phone number with the country code, e.g. +48123456789. E-mail only works for some accounts.",
+          "password": "Your APCOA FLOW password."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "APCOA no longer accepts the login of {username}.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Your APCOA FLOW password."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "APCOA refused this login.",
+      "cannot_connect": "APCOA did not answer properly. Try again.",
+      "unknown": "Unexpected error. The log has the details."
+    },
+    "abort": {
+      "already_configured": "This account is already added.",
+      "reauth_successful": "Signed in again.",
+      "unique_id_mismatch": "This is a different APCOA account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "car_park": {
+        "name": "Car park",
+        "state": {
+          "not_parked": "None"
+        }
+      },
+      "parking_end": {
+        "name": "Parking end",
+        "state_attributes": {
+          "car_park": {
+            "name": "Car park"
+          },
+          "started": {
+            "name": "Started"
+          }
+        }
+      }
+    },
+    "event": {
+      "parking": {
+        "name": "Parking",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "parked": "Car parked",
+              "ended": "Parking ended"
+            }
+          },
+          "car_park": {
+            "name": "Car park"
+          },
+          "end": {
+            "name": "End"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "already_parked": {
+      "message": "This car is already parked at {car_park}."
+    },
+    "cannot_start": {
+      "message": "You can't start parking yourself at {car_park}."
+    },
+    "not_free": {
+      "message": "Parking at {car_park} costs {price}. Paid parking isn't supported."
+    },
+    "no_car_park": {
+      "message": "No APCOA car park within {radius} m."
+    },
+    "no_usual_time": {
+      "message": "{car_park} has no default parking time. Set a duration."
+    },
+    "no_payment_method": {
+      "message": "Add a payment method in the APCOA app. APCOA requires one even for free parking."
+    },
+    "not_parked": {
+      "message": "This car isn't parked."
+    },
+    "not_loaded": {
+      "message": "This car's APCOA account isn't loaded."
+    },
+    "not_confirmed": {
+      "message": "APCOA didn't confirm the parking. Check the APCOA app."
+    },
+    "login_refused": {
+      "message": "APCOA rejected the login. Sign in again."
+    },
+    "apcoa_error": {
+      "message": "APCOA: {error}"
+    },
+    "not_one_car": {
+      "message": "Choose exactly one car from an APCOA account."
+    }
+  },
+  "services": {
+    "check_parking": {
+      "name": "Check parking",
+      "description": "Dry run of Start parking: finds the car park and tells you the price and whether parking can be started.",
+      "fields": {
+        "location": {
+          "name": "Location",
+          "description": "Where the car is."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long to park. Defaults to the car park's usual time."
+        },
+        "radius": {
+          "name": "Radius",
+          "description": "How far away the car park can be."
+        }
+      }
+    },
+    "start_parking": {
+      "name": "Start parking",
+      "description": "Starts parking at the nearest APCOA car park. Fails if it isn't free.",
+      "fields": {
+        "location": {
+          "name": "Location",
+          "description": "Where the car is."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long to park. Defaults to the car park's usual time."
+        },
+        "radius": {
+          "name": "Radius",
+          "description": "How far away the car park can be."
+        }
+      }
+    },
+    "stop_parking": {
+      "name": "Stop parking",
+      "description": "Stops the car's current parking."
+    }
+  }
+}

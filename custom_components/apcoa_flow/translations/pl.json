@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "APCOA FLOW",
+        "description": "Zaloguj się na swoje konto APCOA FLOW. Może to potrwać ponad minutę.",
+        "data": {
+          "username": "Numer telefonu albo e-mail",
+          "password": "Hasło"
+        },
+        "data_description": {
+          "username": "Najlepiej numer telefonu z kierunkowym, np. +48123456789. E-mail działa tylko na niektórych kontach.",
+          "password": "Hasło do APCOA FLOW."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zaloguj się ponownie",
+        "description": "APCOA nie przyjmuje już logowania na konto {username}.",
+        "data": {
+          "password": "Hasło"
+        },
+        "data_description": {
+          "password": "Hasło do APCOA FLOW."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "APCOA odrzuciła te dane logowania.",
+      "cannot_connect": "APCOA nie odpowiedziała poprawnie. Spróbuj ponownie.",
+      "unknown": "Nieoczekiwany błąd. Szczegóły są w logu."
+    },
+    "abort": {
+      "already_configured": "To konto jest już dodane.",
+      "reauth_successful": "Zalogowano ponownie.",
+      "unique_id_mismatch": "To jest inne konto APCOA."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "car_park": {
+        "name": "Parking",
+        "state": {
+          "not_parked": "Brak"
+        }
+      },
+      "parking_end": {
+        "name": "Koniec parkowania",
+        "state_attributes": {
+          "car_park": {
+            "name": "Parking"
+          },
+          "started": {
+            "name": "Początek"
+          }
+        }
+      }
+    },
+    "event": {
+      "parking": {
+        "name": "Parkowanie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "parked": "Auto zaparkowane",
+              "ended": "Koniec parkowania"
+            }
+          },
+          "car_park": {
+            "name": "Parking"
+          },
+          "end": {
+            "name": "Koniec"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "already_parked": {
+      "message": "To auto ma już włączone parkowanie: {car_park}."
+    },
+    "cannot_start": {
+      "message": "Na tym parkingu nie da się samemu włączyć parkowania: {car_park}."
+    },
+    "not_free": {
+      "message": "Parkowanie kosztuje {price} ({car_park}). Integracja nie obsługuje płatnego parkowania."
+    },
+    "no_car_park": {
+      "message": "W promieniu {radius} m nie ma parkingu APCOA."
+    },
+    "no_usual_time": {
+      "message": "Ten parking nie ma domyślnego czasu postoju: {car_park}. Podaj czas."
+    },
+    "no_payment_method": {
+      "message": "Dodaj metodę płatności w aplikacji APCOA. APCOA wymaga jej nawet przy darmowym parkowaniu."
+    },
+    "not_parked": {
+      "message": "To auto nie ma włączonego parkowania."
+    },
+    "not_loaded": {
+      "message": "Konto APCOA tego auta nie jest wczytane."
+    },
+    "not_confirmed": {
+      "message": "APCOA nie potwierdziła parkowania. Sprawdź w aplikacji APCOA."
+    },
+    "login_refused": {
+      "message": "APCOA odrzuciła logowanie. Zaloguj się ponownie."
+    },
+    "apcoa_error": {
+      "message": "APCOA: {error}"
+    },
+    "not_one_car": {
+      "message": "Wybierz dokładnie jedno auto z konta APCOA."
+    }
+  },
+  "services": {
+    "check_parking": {
+      "name": "Sprawdź parking",
+      "description": "Próba bez włączania: znajduje parking, podaje cenę i mówi, czy da się włączyć parkowanie.",
+      "fields": {
+        "location": {
+          "name": "Miejsce",
+          "description": "Gdzie stoi auto."
+        },
+        "duration": {
+          "name": "Czas",
+          "description": "Jak długo chcesz stać. Domyślnie zwykły czas postoju na tym parkingu."
+        },
+        "radius": {
+          "name": "Promień",
+          "description": "Jak daleko może być parking."
+        }
+      }
+    },
+    "start_parking": {
+      "name": "Włącz parkowanie",
+      "description": "Włącza parkowanie na najbliższym parkingu APCOA. Jeśli nie jest darmowe, zgłasza błąd.",
+      "fields": {
+        "location": {
+          "name": "Miejsce",
+          "description": "Gdzie stoi auto."
+        },
+        "duration": {
+          "name": "Czas",
+          "description": "Jak długo chcesz stać. Domyślnie zwykły czas postoju na tym parkingu."
+        },
+        "radius": {
+          "name": "Promień",
+          "description": "Jak daleko może być parking."
+        }
+      }
+    },
+    "stop_parking": {
+      "name": "Zakończ parkowanie",
+      "description": "Kończy trwające parkowanie auta."
+    }
+  }
+}

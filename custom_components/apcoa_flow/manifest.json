@@ -1,0 +1,13 @@
+{
+  "domain": "apcoa_flow",
+  "name": "APCOA FLOW",
+  "codeowners": [
+    "@nowak-mariusz"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/nowak-mariusz/ha-apcoa-flow",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/nowak-mariusz/ha-apcoa-flow/issues",
+  "version": "0.2.0"
+}

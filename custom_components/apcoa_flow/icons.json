@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "sensor": {
+      "car_park": {
+        "default": "mdi:parking"
+      },
+      "parking_end": {
+        "default": "mdi:clock-end"
+      }
+    },
+    "event": {
+      "parking": {
+        "default": "mdi:car-clock"
+      }
+    }
+  },
+  "services": {
+    "check_parking": {
+      "service": "mdi:map-search"
+    },
+    "start_parking": {
+      "service": "mdi:parking"
+    },
+    "stop_parking": {
+      "service": "mdi:car-off"
+    }
+  }
+}

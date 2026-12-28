@@ -1,0 +1,23 @@
+check_parking: &place
+  target: &car
+    entity:
+      integration: apcoa_flow
+  fields:
+    location:
+      required: true
+      selector:
+        location:
+    duration:
+      selector:
+        duration:
+    radius:
+      default: 100
+      selector:
+        number:
+          min: 10
+          max: 1000
+          step: 10
+          unit_of_measurement: m
+start_parking: *place
+stop_parking:
+  target: *car
