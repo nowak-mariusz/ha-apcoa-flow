@@ -200,6 +200,19 @@ async def test_only_this_cars_parking_is_stopped(hass, apcoa, car):
     assert len(apcoa.sent("sessions/stopParking/p1")) == 1
 
 
+async def test_only_parking_is_stopped(hass, apcoa, car):
+    charging = session() | {"id": "c1", "type": "Charging"}
+    apcoa.answers["sessions"] = [charging]
+    apcoa.load()
+    with pytest.raises(ServiceValidationError) as error:
+        await call(hass, "stop_parking", car, answer=False)
+    assert error.value.translation_key == "not_parked"
+    apcoa.answers["sessions"] = [charging, session()]
+    apcoa.load()
+    await call(hass, "stop_parking", car, answer=False)
+    assert len(apcoa.sent("sessions/stopParking/p1")) == 1
+
+
 async def test_a_device_that_is_no_car_is_refused(hass, apcoa, entry):
     with pytest.raises(ServiceValidationError) as error:
         await call(hass, "stop_parking", "nothing", answer=False)

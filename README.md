@@ -22,13 +22,13 @@ You'll find all three in [Examples](#examples), ready to copy.
 - **It only handles free parking.** I don't use paid parking, so I have no way to test it.
 - **It's only been tried in Poland.** APCOA FLOW also works in other countries, so tell me how it goes there.
 - **It's unofficial.** APCOA doesn't support it, and it may stop working if they change their app.
+- **Use it at your own risk.** It's worth a quick look that parking has really started before you head into the shop.
 
 ## Installation
 
-1. In HACS, open **Custom repositories** and add `https://github.com/nowak-mariusz/ha-apcoa-flow` as an **Integration**.
-2. Install **APCOA FLOW** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration** and pick **APCOA FLOW**.
-4. Sign in with your phone number (with the country code) and password.
+1. In HACS, search for **APCOA FLOW**, install it and restart Home Assistant.
+2. Go to **Settings → Devices & services → Add integration** and pick **APCOA FLOW**.
+3. Sign in with your phone number (with the country code) and password.
 
 Add your cars and a payment method in the APCOA app first. APCOA wants a payment method even for free parking; in Poland, BLIK will do.
 

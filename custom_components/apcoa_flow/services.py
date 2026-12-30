@@ -210,7 +210,10 @@ async def _offer(client: ApcoaClient, car_id: str, asked: dict[str, Any]) -> Off
 async def _running(client: ApcoaClient, car_id: str) -> Parking | None:
     """Return the car's running parking, asked for now."""
     for session in await client.sessions():
-        if (session.get("vehicle") or {}).get("id") == car_id:
+        if (
+            session.get("type") == "Parking"
+            and (session.get("vehicle") or {}).get("id") == car_id
+        ):
             return Parking.read(session)
     return None
 
