@@ -15,22 +15,27 @@ Some supermarket car parks are free for the first hour or two, but only if you s
 - **One tap:** a "Park here" button on your dashboard starts parking wherever you are.
 - **Reminder:** you get a notification when your free time is about to run out.
 
-You'll find all three in [Examples](#examples), ready to copy.
-
 ## Before you start
 
 - **It only handles free parking.** I don't use paid parking, so I have no way to test it.
-- **It's only been tried in Poland.** APCOA FLOW also works in other countries, so tell me how it goes there.
+- **It's only been tried in Poland.** APCOA FLOW also works in other countries. If you try it there, let me know how it goes.
 - **It's unofficial.** APCOA doesn't support it, and it may stop working if they change their app.
-- **Use it at your own risk.** It's worth a quick look that parking has really started before you head into the shop.
+- **Use it at your own risk.** Before you head into the shop, take a quick look to make sure parking has started.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-1. In HACS, search for **APCOA FLOW**, install it and restart Home Assistant.
-2. Go to **Settings → Devices & services → Add integration** and pick **APCOA FLOW**.
-3. Sign in with your phone number (with the country code) and password.
+Search for **APCOA FLOW** in the Home Assistant Marketplace, install it and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
-Add your cars and a payment method in the APCOA app first. APCOA wants a payment method even for free parking; in Poland, BLIK will do.
+## Setup
+
+First, add your cars and a payment method in the APCOA app. You need a payment method even for free parking. In Poland, BLIK is enough.
+
+Then, in Home Assistant:
+
+1. Go to **Settings → Devices & services → Add integration** and pick **APCOA FLOW**.
+2. Sign in with your phone number (with the country code) and password.
 
 ## Examples
 
@@ -57,7 +62,7 @@ actions:
 
 ### Tell me when the car is parked
 
-This works however the parking was started, even in the APCOA app.
+This works no matter how you started parking, even if you used the APCOA app.
 
 ```yaml
 alias: Car parked
@@ -105,7 +110,7 @@ tap_action:
   perform_action: script.park_here
 ```
 
-If the parking can't be started, the dashboard shows the error.
+If parking can't start, you'll see an error on the dashboard.
 
 ### Get a reminder before the time runs out
 
@@ -122,7 +127,7 @@ actions:
       message: "15 minutes of parking left"
 ```
 
-It stays quiet when you stop the parking early.
+You won't get the reminder if you stop parking early.
 
 ### Show the parking on a dashboard
 
@@ -147,11 +152,9 @@ visibility:
     state_not: unavailable
 ```
 
-Above an hour it rounds to whole hours. Use `time_format: time` to show when the parking ends instead.
-
 ## Sensors
 
-Each car gets two:
+Each car has two sensors:
 
 | Sensor | Parked | Not parked |
 |---|---|---|
@@ -175,28 +178,28 @@ Both come with `car_park` and `end`.
 
 ## Actions
 
-Pick your car in the automation editor to see them, or open the car's page and choose **Add to…**. Each action takes one car.
+To find the actions, pick your car in the automation editor, or open the car's page and choose **Add to…**. Each action works with one car at a time.
 
 ### `apcoa_flow.start_parking`
 
 Finds the nearest APCOA car park and starts parking there.
 
-If the parking isn't free, it raises an error and starts nothing. Paid parking is deliberately not implemented.
+If parking there isn't free, you get an error and nothing starts. Paid parking isn't supported.
 
 | Field | Required | |
 |---|---|---|
 | `location` | yes | `latitude` and `longitude` of the car. |
-| `duration` | no | How long to park. Defaults to the car park's usual time, which at supermarkets is normally all of the free time. |
+| `duration` | no | How long to park. Defaults to the car park's usual time. At supermarkets, that's normally the whole free period. |
 | `radius` | no | How far away the car park can be, in metres. Default: 100. |
 
 Returns `car_park` and `end`.
 
 ### `apcoa_flow.check_parking`
 
-A dry run of `start_parking`. Takes the same fields and starts nothing. Returns:
+Checks whether you could park, without starting anything. It takes the same fields as `start_parking` and returns:
 
 - `can_start`: whether `start_parking` should work
-- `reason`: if not, why: `not_free`, `already_parked`, `cannot_start` or `no_payment_method`
+- `reason`: why it wouldn't work: `not_free`, `already_parked`, `cannot_start` or `no_payment_method`
 - `car_park`, `distance` (in metres), `price`, `currency`, `end`
 
 ### `apcoa_flow.stop_parking`
@@ -205,4 +208,4 @@ Stops the car's current parking.
 
 ## Thanks
 
-To [apcoa-flow-mcp](https://github.com/Kusnierz-Maciej/apcoa-flow-mcp) for documenting the API.
+Thanks to [apcoa-flow-mcp](https://github.com/Kusnierz-Maciej/apcoa-flow-mcp) for documenting the API.
